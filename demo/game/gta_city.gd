@@ -267,16 +267,22 @@ func _update_npcs(delta: float) -> void:
 		var faction: String = data.faction
 		var target := Vector3.ZERO
 		var hostile := false
-		if faction == "Street Gang" and gang_betrayal and current_city == 0 and gang_heat > 0.05:
-			target = player.global_position
-			hostile = true
+		if faction == "Street Gang" and gang_betrayal and gang_heat > 0.05:
+			var distance_to_player := npc.global_position.distance_to(player.global_position)
+			# Full pursuit in the old city; in the new city they only become
+			# aggressive during close-range drive-by encounters.
+			if current_city == 0 or distance_to_player < 18.0:
+				target = player.global_position
+				hostile = true
 		elif faction == "Police" and wanted_level > 0:
 			target = player.global_position
 			hostile = true
-		if hostile and npc.global_position.distance_to(target) < 65.0:
+		var pursuit_range := 65.0 if faction == "Police" or current_city == 0 else 18.0
+		if hostile and npc.global_position.distance_to(target) < pursuit_range:
 			var toward := (target - npc.global_position).normalized()
-			npc.velocity.x = toward.x * (5.0 if faction == "Police" else 4.0)
-			npc.velocity.z = toward.z * (5.0 if faction == "Police" else 4.0)
+			var pursuit_speed := 5.0 if faction == "Police" else (4.0 if current_city == 0 else 2.8)
+			npc.velocity.x = toward.x * pursuit_speed
+			npc.velocity.z = toward.z * pursuit_speed
 		else:
 			data.cooldown = float(data.cooldown) - delta
 			if float(data.cooldown) <= 0.0:
