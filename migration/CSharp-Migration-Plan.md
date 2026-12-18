@@ -38,4 +38,4 @@ The current project depends on the custom Godot engine fork documented in the ro
 
 ## Current status
 
-The C# project foundation is committed, and a first C# counterpart for `demo/game/gta_city.gd` now exists at `demo/game/gta_city.cs`. Its source has not yet been compiled or run, and the original GDScript remains in place until the C# + PhysX engine can validate the replacement. The other 268 scripts remain pending. The inventory is the source of truth for tracking the full conversion.
+The C# project foundation is committed. C# counterparts have been added for the GTA city controller, four shared demo utilities (`MovingPlatform`, `GiToggle`, `GearboxKeys`, `RenderTime`), and the CPU physics smoke test (with a C# runner scene). These six ports are tracked as in progress, not complete: none has yet been compiled or run against the required C# + PhysX engine, and the original GDScript files remain until replacements are integrated and verified. The other 263 scripts remain pending. The inventory is the source of truth for tracking the full conversion.
