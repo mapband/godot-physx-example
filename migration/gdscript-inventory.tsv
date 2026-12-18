@@ -1,6 +1,6 @@
 PENDING	demo/common/area_zone_rig.gd
 PENDING	demo/common/boat/boat_controller.gd
-PENDING	demo/common/bomb_look.gd
+IN_PROGRESS	demo/common/bomb_look.gd
 PENDING	demo/common/buoyant_body.gd
 PENDING	demo/common/destructible_demo_rig.gd
 PENDING	demo/common/engine_drive_demo.gd
