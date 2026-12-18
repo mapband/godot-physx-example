@@ -184,7 +184,7 @@ func _spawn_population() -> void:
 				faction = "Street Gang"
 			elif i < 6:
 				faction = "Police"
-			var pos := Vector3(base_x + randf_range(-72, 72), 1.0, randf_range(-72, 72))
+			var pos := Vector3(randf_range(-72, 72), 1.0, randf_range(-72, 72))
 			_spawn_npc(faction, pos, city_id)
 
 func _spawn_npc(faction: String, pos: Vector3, city_id: int) -> void:
@@ -326,7 +326,7 @@ func _interact() -> void:
 		mission_active = true
 		var base := CITY_OFFSET * current_city
 		mission_target = Vector3(base + 35, 0, 35)
-		mission_marker = _box(city_roots[current_city], mission_target + Vector3(0, 1.5, 0), Vector3(2, 3, 2), Color.GOLD, false)
+		mission_marker = _box(city_roots[current_city], Vector3(35, 1.5, 35), Vector3(2, 3, 2), Color.GOLD, false)
 		_notify("Mission started: reach the gold marker.")
 	else:
 		_notify("Mission already active. Reach the gold marker.")
