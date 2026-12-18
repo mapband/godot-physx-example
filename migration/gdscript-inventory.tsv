@@ -71,7 +71,7 @@ PENDING	demo/editor/sky/sky_flight.gd
 PENDING	demo/editor/water/flowing_water.gd
 PENDING	demo/editor/water/lake.gd
 PENDING	demo/editor/water/ocean_storm.gd
-PENDING	demo/game/gta_city.gd
+IN_PROGRESS	demo/game/gta_city.gd
 PENDING	demo/gpu/physx_fluid.gd
 PENDING	test/cpu/area_area_scale_test.gd
 PENDING	test/cpu/area_area_test.gd
