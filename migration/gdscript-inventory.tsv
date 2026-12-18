@@ -139,7 +139,7 @@ PENDING	test/cpu/motorcycle_probe_test.gd
 PENDING	test/cpu/passive_area_test.gd
 PENDING	test/cpu/pendulum_gravity_test.gd
 PENDING	test/cpu/physics_bench.gd
-PENDING	test/cpu/physics_smoke.gd
+IN_PROGRESS	test/cpu/physics_smoke.gd
 PENDING	test/cpu/property_test.gd
 PENDING	test/cpu/query_filter_test.gd
 PENDING	test/cpu/query_test.gd
