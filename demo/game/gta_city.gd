@@ -207,7 +207,8 @@ func _spawn_npc(faction: String, pos: Vector3, city_id: int) -> void:
 	npc.add_child(visual)
 	npc.position = pos
 	city_roots[city_id].add_child(npc)
-	npcs.append({"node": npc, "faction": faction, "city": city_id, "home": pos, "wander": pos, "cooldown": randf_range(1, 5)})
+	var global_home := npc.global_position
+	npcs.append({"node": npc, "faction": faction, "city": city_id, "home": global_home, "wander": global_home, "cooldown": randf_range(1, 5)})
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -228,15 +229,17 @@ func _physics_process(delta: float) -> void:
 	game_clock += delta
 	player.rotation.y = yaw
 	camera.rotation.x = pitch
-	var input_dir := Vector3.ZERO
-	input_dir.x = Input.get_axis("ui_left", "ui_right")
-	input_dir.z = Input.get_axis("ui_up", "ui_down")
-	# Also support WASD independently of project input-map defaults.
-	input_dir = Vector3(
-		float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)),
-		0.0,
-		float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
-	)
+	var move_x := 0.0
+	var move_z := 0.0
+	if Input.is_key_pressed(KEY_D):
+		move_x += 1.0
+	if Input.is_key_pressed(KEY_A):
+		move_x -= 1.0
+	if Input.is_key_pressed(KEY_S):
+		move_z += 1.0
+	if Input.is_key_pressed(KEY_W):
+		move_z -= 1.0
+	var input_dir := Vector3(move_x, 0.0, move_z)
 	input_dir = input_dir.normalized()
 	var direction := player.global_transform.basis * input_dir
 	player.velocity.x = direction.x * WALK_SPEED
