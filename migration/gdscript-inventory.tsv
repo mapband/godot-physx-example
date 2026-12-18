@@ -5,7 +5,7 @@ PENDING	demo/common/buoyant_body.gd
 PENDING	demo/common/destructible_demo_rig.gd
 PENDING	demo/common/engine_drive_demo.gd
 PENDING	demo/common/first_person_character.gd
-PENDING	demo/common/flight_ring.gd
+IN_PROGRESS	demo/common/flight_ring.gd
 IN_PROGRESS	demo/common/fly_camera.gd
 PENDING	demo/common/fly_camera_node.gd
 IN_PROGRESS	demo/common/gearbox_keys.gd
