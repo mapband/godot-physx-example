@@ -16,6 +16,10 @@ var _fp: FirstPersonCharacter
 var _spawn_root: Node3D
 var _hud: Label
 var _phys_ms := 0.0
+var _third_person := false
+
+const FIRST_PERSON_CAMERA := Vector3(0, 0.7, 0)
+const THIRD_PERSON_CAMERA := Vector3(0, 1.5, 4.5)
 
 const PILE_COUNT := 2000
 var _pile_mm: MultiMesh
@@ -282,6 +286,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_V:
+				_set_camera_mode(not _third_person)
 			KEY_R:
 				_reset_scene()
 			KEY_ESCAPE:
@@ -351,6 +357,11 @@ func _blast(center: Vector3) -> void:
 			body.sleeping = false
 			body.linear_velocity += dv
 
+func _set_camera_mode(third_person: bool) -> void:
+	_third_person = third_person
+	_cam.position = THIRD_PERSON_CAMERA if _third_person else FIRST_PERSON_CAMERA
+	_cam.fov = 75.0 if _third_person else 85.0
+
 func _physics_process(delta: float) -> void:
 	_fp.physics_process(delta)
 
@@ -362,7 +373,8 @@ func _physics_process(delta: float) -> void:
 func _process(_dt: float) -> void:
 	# Where the player stands and looks, so a screenshot says where a shot was fired from.
 	var look := _cam.global_rotation_degrees
-	_hud.text = "%s   |   WASD move  SPACE jump  L-click ragdoll  R reset  ESC\n%d dynamic boxes    physics: %.1f ms    FPS: %d    on_floor: %s\nplayer (%.2f, %.2f, %.2f)  look yaw %.1f pitch %.1f" % [
-		ProjectSettings.get_setting("physics/3d/physics_engine", "?"),
+	var camera_name := "THIRD-PERSON" if _third_person else "FIRST-PERSON"
+	_hud.text = "%s   |   %s  (V switch)  WASD move  SPACE jump  L-click ragdoll  R reset  ESC\n%d dynamic boxes    physics: %.1f ms    FPS: %d    on_floor: %s\nplayer (%.2f, %.2f, %.2f)  look yaw %.1f pitch %.1f" % [
+		ProjectSettings.get_setting("physics/3d/physics_engine", "?"), camera_name,
 		_pile_bodies.size(), _phys_ms, Engine.get_frames_per_second(), _char.is_on_floor(),
 		_char.global_position.x, _char.global_position.y, _char.global_position.z, look.y, look.x]
