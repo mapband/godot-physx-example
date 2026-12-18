@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="godotphysx"
-run/main_scene="res://demo/cpu/physx_playground.tscn"
+config/name="Open World City Prototype"
+run/main_scene="res://demo/game/gta_city.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
