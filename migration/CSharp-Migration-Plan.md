@@ -28,8 +28,8 @@ The current project depends on the custom Godot engine fork documented in the ro
 
 ## Phases
 
-- [ ] **0 — C# foundation:** add the Godot .NET project, pin the intended SDK/runtime, and document the custom engine build requirements.
-- [ ] **1 — GTA prototype:** port the active city scene and its gameplay systems; preserve first/third-person controls, factions, gang betrayal/heat, city travel, NPCs, and mission flow.
+- [x] **0 — C# foundation:** add the Godot .NET project, pin the intended SDK/runtime, and document the custom engine build requirements.
+- [ ] **1 — GTA prototype (in progress):** port the active city scene and its gameplay systems; preserve first/third-person controls, factions, gang betrayal/heat, city travel, NPCs, and mission flow.
 - [ ] **2 — Shared runtime:** port `demo/common/` and shared runtime helpers, then all `demo/cpu/` and `demo/gpu/` scripts.
 - [ ] **3 — Editor demos:** port all `@tool` scripts and editor-facing demos; verify inspector exports, gizmos, and generated resources.
 - [ ] **4 — Flow and advanced features:** port Flow, cloth, destruction, vehicles, and GPU-related scripts without reducing feature coverage.
@@ -38,4 +38,4 @@ The current project depends on the custom Godot engine fork documented in the ro
 
 ## Current status
 
-Only the migration foundation is being established in this commit. The 269 GDScript files have **not** yet been converted, and the project has **not** yet been built or tested with a .NET-enabled PhysX engine. The inventory is the source of truth for tracking the full conversion.
+The C# project foundation is committed, and a first C# counterpart for `demo/game/gta_city.gd` now exists at `demo/game/gta_city.cs`. Its source has not yet been compiled or run, and the original GDScript remains in place until the C# + PhysX engine can validate the replacement. The other 268 scripts remain pending. The inventory is the source of truth for tracking the full conversion.
